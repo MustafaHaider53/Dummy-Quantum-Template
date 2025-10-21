@@ -1,0 +1,54 @@
+name: Flask CI/CD on Ubuntu
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Deploy to AWS EC2
+      uses: appleboy/scp-action@master
+      with:
+        host: ${{ secrets.REMOTE_HOST }}
+        username: ${{ secrets.REMOTE_USER }}
+        key: ${{ secrets.SSH_PRIVATE_KEY }}
+        source: "./"
+        target: "/tmp/deploy"
+
+    - name: Swap deployment
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.REMOTE_HOST }}
+        username: ${{ secrets.REMOTE_USER }}
+        key: ${{ secrets.SSH_PRIVATE_KEY }}
+        script: |
+          rm -rf /home/ubuntu/quantum_edge/Quantum-Edge/backend/*
+          mv /tmp/deploy/* /home/ubuntu/quantum_edge/Quantum-Edge/backend/
+
+    - name: Run Flask DB Upgrade
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.REMOTE_HOST }}
+        username: ${{ secrets.REMOTE_USER }}
+        key: ${{ secrets.SSH_PRIVATE_KEY }}
+        script: |
+          cd /home/ubuntu/quantum_edge/Quantum-Edge/backend
+          sudo docker compose -f docker-compose-prod.yml run --rm web flask db upgrade
+
+    - name: Restart docker compose application
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.REMOTE_HOST }}
+        username: ${{ secrets.REMOTE_USER }}
+        key: ${{ secrets.SSH_PRIVATE_KEY }}
+        script: |
+          cd /home/ubuntu/quantum_edge/Quantum-Edge
+          git pull
+          cd backend
+          sudo docker compose -f docker-compose-prod.yml down
+          sudo docker compose -f docker-compose-prod.yml up -d --build
