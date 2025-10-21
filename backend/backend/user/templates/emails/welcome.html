@@ -1,0 +1,25 @@
+<!-- templates/emails/welcome.html -->
+{% extends "emails/base_email.html" %}
+
+{% block title %}Welcome to Quantum!{% endblock %}
+
+{% block content %}
+    <h1 class="header">Welcome to Quantum!</h1>
+
+    <p>Hello,</p>
+
+    <p>We're thrilled to have you on board! Quantum provides powerful tools to help you achieve your goals.</p>
+    <a href="{{ frontend_base_url }}" class="btn"> Get Started Now</a>
+    <p class="btn-subtitle">
+        Or paste this link into your browser: {{ frontend_base_url}}
+    </p>
+    <p>Here's what you can do next:</p>
+    <ul style="padding-left: 20px;">
+        <li>Complete your profile setup</li>
+        <li>Explore our documentation</li>
+        <li>Connect with our community</li>
+    </ul>
+
+    <p>If you have any questions, our <a href="https://quantum-edge-shibbal66s-projects.vercel.app/">support team</a> is always ready to help.</p>
+
+{% endblock %}
