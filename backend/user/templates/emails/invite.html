@@ -1,0 +1,20 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}You're invited to join Quantum Edge{% endblock %}
+
+{% block content %}
+    <h1 class="header">Join Quantum Edge</h1>
+    <p>Hello,</p>
+    <p>You have been invited by {{ inviter }} to join Quantum Edge as a {{ role }}.</p>
+
+    <p><a href="{{ invite_link }}" class="cta-button">Accept Invitation</a></p>
+
+    <p>Or copy and paste this link into your browser:</p>
+    <p><code>{{ invite_link }}</code></p>
+
+    <div class="warning">
+        <strong>Important:</strong> This link will expire in 24 hours.
+    </div>
+
+    <p>Best regards,<br>The Quantum Team</p>
+{% endblock %}

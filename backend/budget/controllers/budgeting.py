@@ -1,0 +1,307 @@
+from flask import g
+from datetime import datetime, timedelta
+from sqlalchemy import and_
+from ..schema.budgeting import (
+    ExpenseRequest,
+    IncomeRequest,
+    ExpenseResponse,
+    ExpenseUpdate,
+    IncomeResponse,
+    IncomeUpdate,
+)
+from ..models.expense import Expense
+from ..models.income import Income
+from ..models.property import Property
+from backend.extensions import db
+from backend.utilities.exceptions import CustomException
+
+
+class Budgeting:
+    @staticmethod
+    def calculate_surplus(frequency):
+        end_date = datetime.utcnow()
+        start_date = (
+            datetime.utcnow() - timedelta(days=30)
+            if frequency == "Monthly"
+            else end_date - timedelta(days=365)
+        )
+
+        income = (
+            db.session.query(db.func.sum(Income.amount))
+            .filter(
+                Income.user_id == g.user.id,
+                Income.created_at >= start_date,
+                Income.created_at <= end_date,
+            )
+            .scalar()
+            or 0.0
+        )
+
+        expense = (
+            db.session.query(db.func.sum(Expense.amount))
+            .filter(
+                Expense.user_id == g.user.id,
+                Expense.created_at >= start_date,
+                Expense.created_at <= end_date,
+            )
+            .scalar()
+            or 0.0
+        )
+
+        surplus = income - expense
+        ## Let me explain it, her is two use cases:
+        # 1. Low Expenses, High Income: for exmaple, income 2Lac and expense only 5k, 5% income is more appropriate because expenses are too low.
+        # 2. expenses are high — so you need to save more to survive a month. for expense:18K and inocme just 20K
+        emergency_buffer = max(expense * 1, income * 0.05)
+        available_investable = max((surplus - emergency_buffer) * 0.7, 0)
+
+        return {
+            "total_income": income,
+            "total_expense": expense,
+            "surplus": surplus,
+            "available_investable": available_investable,
+        }
+
+    @staticmethod
+    def add_expense(data):
+        try:
+            property_id = None
+            if data.property:
+                property = Property.query.filter_by(
+                    name=data.property, user_id=g.user.id
+                ).first()
+                if not property:
+                    raise CustomException("Property not found or access denied", 404)
+                property_id = property.id
+
+            expense = Expense(
+                user_id=g.user.id,
+                property_id=property_id,
+                name=data.name,
+                risk_level="Low",
+                amount=data.amount,
+                category=data.category,
+                is_recurring=data.is_recurring,
+                is_essential=data.is_essential,
+                is_debt_payment=data.is_debt_payment,
+                frequency=data.frequency,
+            )
+
+            db.session.add(expense)
+            db.session.commit()
+            return {
+                "detail": f"{expense.name} expense added successfully",
+                "expense": {
+                    "id": expense.id,
+                    "name": expense.name,
+                    "risk_level": None,
+                    "amount": expense.amount,
+                    "category": expense.category,
+                    "property": data.property or None,
+                    "frequency": expense.frequency,
+                    "is_recurring": expense.is_recurring,
+                    "is_essential": expense.is_essential,
+                    "is_debt_payment": expense.is_debt_payment,
+                },
+            }
+        except Exception as e:
+            db.session.rollback()
+            return e
+
+    @staticmethod
+    def add_income(data):
+        property_id = None
+        if data.property:
+            property = Property.query.filter_by(
+                name=data.property, user_id=g.user.id
+            ).first()
+            if not property:
+                raise CustomException("Property not found or access denied", 404)
+            property_id = property.id
+
+        income = Income(
+            user_id=g.user.id,
+            property_id=property_id,
+            name=data.name,
+            amount=data.amount,
+            category=data.category,
+            is_recurring=data.is_recurring,
+            frequency=data.frequency,
+        )
+        db.session.add(income)
+        db.session.commit()
+        return {
+            "detail": f"{income.name} income added successfully",
+            "income": {
+                "id": income.id,
+                "name": income.name,
+                "amount": float(income.amount),
+                "category": income.category,
+                "property": data.property or None,
+                "frequency": income.frequency,
+                "is_recurring": income.is_recurring,
+            },
+        }
+
+    @staticmethod
+    def _partial_update(model_instance, update_data, relationship_fields: dict = None):
+        if relationship_fields is None:
+            relationship_fields = {}
+
+        update_dict = {}
+        for field, value in update_data.dict(exclude_unset=True).items():
+            if value is not None:
+                if field in relationship_fields:
+                    related_model = relationship_fields[field]["model"]
+                    filter_by = {relationship_fields[field]["field"]: value}
+                    related_instance = related_model.query.filter_by(
+                        **filter_by
+                    ).first()
+                    if not related_instance:
+                        raise CustomException(f"{field} not found", 404)
+                    update_dict[relationship_fields[field]["target_field"]] = (
+                        related_instance.id
+                    )
+                else:
+                    update_dict[field] = value
+
+        for key, value in update_dict.items():
+            setattr(model_instance, key, value)
+
+    @staticmethod
+    def update_expense(expense_id: int, data: ExpenseUpdate) -> ExpenseResponse:
+        try:
+            expense = Expense.query.filter_by(id=expense_id, user_id=g.user.id).first()
+
+            if not expense:
+                raise CustomException("Expense not found or access denied", 404)
+
+            Budgeting._partial_update(
+                expense,
+                data,
+                relationship_fields={
+                    "property": {
+                        "model": Property,
+                        "field": "name",
+                        "target_field": "property_id",
+                    }
+                },
+            )
+
+            db.session.commit()
+            return ExpenseResponse.model_validate(expense).model_dump()
+
+        except Exception as e:
+            db.session.rollback()
+            raise CustomException(f"Failed to update expense: {str(e)}", 500)
+
+    @staticmethod
+    def update_income(income_id: int, data: IncomeUpdate) -> IncomeResponse:
+        try:
+            income = Income.query.filter_by(id=income_id, user_id=g.user.id).first()
+
+            if not income:
+                raise CustomException("Income not found or access denied", 404)
+
+            Budgeting._partial_update(
+                income,
+                data,
+                relationship_fields={
+                    "property": {
+                        "model": Property,
+                        "field": "name",
+                        "target_field": "property_id",
+                    }
+                },
+            )
+
+            db.session.commit()
+            return IncomeResponse.model_validate(income).model_dump()
+
+        except Exception as e:
+            db.session.rollback()
+            raise CustomException(f"Failed to update income: {str(e)}", 500)
+
+    from datetime import datetime, timedelta
+
+    @staticmethod
+    def list_income(frequency):
+        end_date = datetime.utcnow()
+        if frequency == "Monthly":
+            start_date = end_date - timedelta(days=30)
+        else:
+            start_date = end_date - timedelta(days=365)
+        incomes = Income.query.filter(
+            and_(
+                Income.user_id == g.user.id,
+                Income.frequency == frequency,
+                Income.created_at >= start_date,
+                Income.created_at <= end_date,
+            )
+        ).all()
+
+        return {
+            "incomes": [IncomeResponse.model_validate(i).model_dump() for i in incomes],
+            "total_incomes": len(incomes),
+            "date_range": {
+                "start": start_date.isoformat(),
+                "end": end_date.isoformat(),
+            },
+        }
+
+    @staticmethod
+    def list_expense(frequency):
+        end_date = datetime.utcnow()
+        if frequency == "Monthly":
+            start_date = end_date - timedelta(days=30)
+        else:
+            start_date = end_date - timedelta(days=365)
+
+        # Query expenses with date filtering
+        expenses = Expense.query.filter(
+            and_(
+                Expense.user_id == g.user.id,
+                Expense.frequency == frequency,
+                Expense.created_at >= start_date,
+                Expense.created_at <= end_date,
+            )
+        ).all()
+
+        return {
+            "expenses": [
+                ExpenseResponse.model_validate(e).model_dump() for e in expenses
+            ],
+            "total_expenses": len(expenses),
+            "date_range": {
+                "start": start_date.isoformat(),
+                "end": end_date.isoformat(),
+            },
+        }
+
+
+def get_surplus(frequency):
+    return Budgeting.calculate_surplus(frequency=frequency)
+
+
+def add_expense_fun(data: ExpenseRequest):
+    return Budgeting.add_expense(data=data)
+
+
+def add_income_fun(data: IncomeRequest):
+    return Budgeting.add_income(data=data)
+
+
+def update_expense_fun(expense_id: int, data: ExpenseUpdate):
+    return Budgeting.update_expense(expense_id, data)
+
+
+def update_income_fun(income_id: int, data: IncomeUpdate):
+    return Budgeting.update_income(income_id, data)
+
+
+def list_income_fun(frequency):
+    return Budgeting.list_income(frequency=frequency)
+
+
+def list_expenses_fun(frequency):
+    return Budgeting.list_expense(frequency=frequency)
