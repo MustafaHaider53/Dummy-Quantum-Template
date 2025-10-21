@@ -1,0 +1,24 @@
+<!-- templates/emails/verification.html -->
+{% extends "emails/base_email.html" %}
+
+{% block title %}Verify Your Account{% endblock %}
+
+{% block content %}
+    <h1 class="header">Verify Your Account</h1>
+
+    <p>Hello,</p>
+
+    <p>Please use the following verification code to complete your action:</p>
+
+    <div style="text-align: center; margin: 25px 0;">
+        <div class="code">{{ verification_code }}</div>
+    </div>
+
+    <div class="alert">
+        <strong>Important:</strong> This code will expire in 10 minutes.
+    </div>
+
+    <p>If you didn't request this verification, please ignore this email or contact support.</p>
+
+    <p>Best regards,<br>The Quantum Team</p>
+{% endblock %}
