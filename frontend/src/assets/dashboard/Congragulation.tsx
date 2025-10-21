@@ -1,0 +1,70 @@
+const Congragulation = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="194"
+    height="157"
+    fill="none"
+    viewBox="0 0 194 157"
+  >
+    <path
+      fill="currentColor"
+      d="m131.56 44.006-31.167-11.674c-3.23-1.19-8.5-1.19-11.73 0L57.496 44.006c-6.007 2.266-10.88 9.293-10.88 15.696v45.9c0 4.59 3.004 10.654 6.687 13.374l31.167 23.29c5.496 4.136 14.506 4.136 20.003 0l31.167-23.29c3.683-2.777 6.686-8.784 6.686-13.374v-45.9c.057-6.403-4.816-13.43-10.766-15.696m-17.34 31.733-24.367 24.367a4.2 4.2 0 0 1-3.003 1.246 4.2 4.2 0 0 1-3.004-1.246l-9.067-9.18a4.273 4.273 0 0 1 0-6.007c1.644-1.643 4.364-1.643 6.007 0l6.12 6.12 21.364-21.363c1.643-1.644 4.363-1.644 6.006 0 1.644 1.643 1.644 4.42-.056 6.063"
+    ></path>
+    <ellipse
+      cx="172"
+      cy="72.659"
+      fill="currentColor"
+      opacity="0.3"
+      rx="12.5"
+      ry="13"
+    ></ellipse>
+    <circle
+      cx="188"
+      cy="135.159"
+      r="4.5"
+      fill="currentColor"
+      opacity="0.3"
+    ></circle>
+    <circle
+      cx="9.5"
+      cy="91.659"
+      r="7.5"
+      stroke="currentColor"
+      strokeWidth="3"
+      opacity="0.3"
+    ></circle>
+    <circle
+      cx="172.5"
+      cy="130.659"
+      r="7.5"
+      stroke="currentColor"
+      strokeWidth="3"
+      opacity="0.3"
+    ></circle>
+    <circle
+      cx="17.989"
+      cy="114.71"
+      r="5"
+      stroke="currentColor"
+      strokeWidth="3"
+      opacity="0.3"
+    ></circle>
+    <circle
+      cx="188"
+      cy="52.159"
+      r="5.5"
+      fill="currentColor"
+      opacity="0.3"
+    ></circle>
+    <path
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="5"
+      d="M42.5 27.659v-18m6 9h3m-18 0h8.49"
+      opacity="0.3"
+    ></path>
+  </svg>
+);
+
+export default Congragulation;
