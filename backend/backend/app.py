@@ -1,0 +1,71 @@
+from flask import Flask
+from backend.config import Config
+from flask_cors import CORS
+import logging
+from backend.utilities.api import api
+
+from backend.extensions import db, migrate, mail, redis_client, limiter, toolbar
+
+from backend.utilities.celery_utils import celery_init_app
+from backend.user.error_handlers import register_error_handlers
+
+logger = logging.getLogger(__name__)
+
+
+def create_app(config_class=Config):
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+    app.config.from_prefixed_env()
+
+    celery_init_app(app)
+    db.init_app(app)
+    migrate.init_app(app, db)
+    limiter.init_app(app)
+    mail.init_app(app)
+    api.init_app(app)
+    redis_client.init_app(app)
+    toolbar.init_app(app)
+
+    cors_configurations(app)
+    blueprints_configurations(app)
+    register_error_handlers(app)
+
+    return app
+
+
+def blueprints_configurations(app):
+    from backend.user.routes import auth_route, profile_route
+    from backend.budget.routes import budget_routes
+
+    app.register_blueprint(auth_route.auth_bp)
+    app.register_blueprint(profile_route.profile_bp)
+    app.register_blueprint(budget_routes.budget_bp)
+
+
+def cors_configurations(app):
+    CORS(
+        app,
+        resources={
+            r"/api/*": {
+                "origins": Config.CORS_ORIGINS,
+                "methods": Config.CORS_METHODS,
+                "allow_headers": Config.CORS_ALLOW_HEADERS,
+                "supports_credentials": Config.CORS_SUPPORTS_CREDENTIALS,
+                "expose_headers": Config.CORS_EXPOSE_HEADERS,
+            }
+        },
+        origins=Config.CORS_ORIGINS,
+        methods=Config.CORS_METHODS,
+        allow_headers=Config.CORS_ALLOW_HEADERS,
+        supports_credentials=Config.CORS_SUPPORTS_CREDENTIALS,
+    )
+
+
+# def limiter(app):
+#     Limiter(
+#         get_remote_address,
+#         app=None,
+#         default_limits=Config.LIMITER_DEFAULT_LIMITS,
+#         storage_uri=Config.LIMITER_STORAGE_URI,
+#         strategy=Config.LIMITER_STRATEGY,
+#     ).init_app(app)
