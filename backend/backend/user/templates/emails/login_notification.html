@@ -1,0 +1,21 @@
+<!-- templates/emails/login_notification.html -->
+{% extends "emails/base_email.html" %}
+
+{% block title %}Login Notification{% endblock %}
+
+{% block content %}
+    <h1 class="header">Login Activity</h1>
+    <p>Hello,</p>
+
+    <p>We noticed a recent login to your Quantum account:</p>
+
+    <ul>
+        <li><strong>Time:</strong> {{ login_time }}</li>
+    </ul>
+
+    <div class="warning">
+        If this wasn't you, please secure your account immediately.
+    </div>
+
+    <p>Best regards,<br>The Quantum Team</p>
+{% endblock %}
