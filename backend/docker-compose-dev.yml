@@ -1,0 +1,48 @@
+x-build-args: &build_args
+  INSTALL_PYTHON_VERSION: "3.12"
+
+x-default-volumes: &default_volumes
+  volumes:
+    - ./:/backend
+    - ../instance/app.db:/tmp/app.db
+
+services:
+  flask-dev:
+    build:
+      context: .
+      target: development
+      args:
+        <<: *build_args
+    image: "backend-development"
+    ports:
+      - "5000:5000"
+    <<: *default_volumes
+
+  manage:
+    build:
+      context: .
+      target: development
+      args:
+        <<: *build_args
+    entrypoint: flask
+    environment:
+      FLASK_ENV: production
+      FLASK_DEBUG: 0
+    image: "backend-manage"
+    stdin_open: true
+    tty: true
+    <<: *default_volumes
+
+  redis:
+    image: redis:latest # Use the latest official Redis image
+    container_name: redis # Assign a custom name to the Redis container
+    restart: always # Ensure Redis restarts automatically if it stops or fails
+    ports:
+      - "6379:6379" # Map port 6379 on the host to port 6379 in the container
+    volumes:
+      - redis_data:/data # Mount a named volume for data persistence
+
+
+
+volumes:
+  redis_data:
