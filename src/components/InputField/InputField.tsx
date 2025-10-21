@@ -1,0 +1,73 @@
+import React, { useState } from "react";
+import type { ChangeEvent } from "react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Eye, EyeOff, Search } from "lucide-react";
+import clsx from "clsx";
+
+interface InputFieldProps {
+  label: string;
+  type?: string;
+  value: string;
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  placeholder?: string;
+  showPasswordToggle?: boolean;
+  variant?: "primary" | "secondary";
+  onSearchClick?: () => void; // Optional callback for search
+}
+
+export const InputField: React.FC<InputFieldProps> = ({
+  label,
+  type = "text",
+  value,
+  onChange,
+  placeholder,
+  showPasswordToggle = false,
+  variant = "primary",
+  onSearchClick,
+}) => {
+  const [show, setShow] = useState(false);
+  const inputType = showPasswordToggle ? (show ? "text" : "password") : type;
+
+  const inputClass = clsx(
+    "w-full pr-10", // padding right for icon
+    {
+      primary: "text-secondaryBlack rounded-xl h-12 my-2",
+      secondary:
+        "border border-gray-300 bg-transparent text-white text-sm rounded-md h-9 placeholder:!text-white ",
+    }[variant]
+  );
+
+  return (
+    <div className="space-y-1 w-full">
+      <Label className="text-black/60">{label}</Label>
+      <div className="relative">
+        <Input
+          type={inputType}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          className={inputClass}
+        />
+        {showPasswordToggle && (
+          <button
+            type="button"
+            className="absolute inset-y-0 right-2 flex items-center text-black/40 "
+            onClick={() => setShow(!show)}
+          >
+            {show ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
+        )}
+        {variant === "secondary" && !showPasswordToggle && (
+          <button
+            type="button"
+            className="absolute inset-y-0 right-0 object-cover  px-5  flex items-center text-white/60 hover:text-white transition rounded-md  hover:bg-black/5 cursor-pointer"
+            onClick={onSearchClick}
+          >
+            <Search size={16} className="" />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
