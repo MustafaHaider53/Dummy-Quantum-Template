@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="78c59321-4cc3-4e52-bc87-09601d2f79ab" name="Changes" comment="update gunicorn configuraiton">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/backend/app.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/backend/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/backend/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/user/error_handlers.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/backend/utilities/error_handlers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/user/models/user.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/backend/user/models/user.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/utilities/token.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/backend/utilities/token.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="FlaskConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform)); sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;from flask.cli import ScriptInfo, NoAppException&#10;for module in [&quot;main.py&quot;, &quot;wsgi.py&quot;, &quot;app.py&quot;]:&#10;    try: locals().update(ScriptInfo(app_import_path=module, create_app=None).load_app().make_shell_context()); print(&quot;\nFlask App: %s&quot; % app.import_name); break&#10;    except NoAppException: pass">
+    <envs>
+      <env key="FLASK_APP" value="app" />
+    </envs>
+    <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform)); sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;from flask.cli import ScriptInfo, NoAppException&#10;for module in [&quot;main.py&quot;, &quot;wsgi.py&quot;, &quot;app.py&quot;]:&#10;    try: locals().update(ScriptInfo(app_import_path=module, create_app=None).load_app().make_shell_context()); print(&quot;\nFlask App: %s&quot; % app.import_name); break&#10;    except NoAppException: pass" />
+    <option name="myEnvs">
+      <map>
+        <entry key="FLASK_APP" value="app" />
+      </map>
+    </option>
+  </component>
+  <component name="Git.Merge.Settings">
+    <option name="BRANCH" value="feature/tests" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="cd8303fd99ff061ec35b2193da0e4e336f8ad119" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;HaseebAhmed-2624&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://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@github.com/shibbal66/Quantum-Edge.git/&quot;,
+    &quot;accountId&quot;: &quot;fa890f69-9bca-41d9-8fde-342616ac4715&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="2yyCf77AB2YhHGAgBxAkKzseS4u" />
+  <component name="ProjectViewState">
+    <option name="autoscrollFromSource" value="true" />
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
+    &quot;Flask server.Flask (flask run).executor&quot;: &quot;Debug&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python tests.pytest for test_appctx.test_app_context_provides_current_app.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_appctx.test_app_ctx_globals_methods.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_appctx.test_app_tearing_down.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_appctx.test_app_tearing_down_with_handled_exception_by_app_handler.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_appctx.test_app_tearing_down_with_handled_exception_by_except_block.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_appctx.test_app_tearing_down_with_previous_exception.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_appctx.test_app_tearing_down_with_unhandled_exception.executor&quot;: &quot;Debug&quot;,
+    &quot;Python tests.pytest for test_appctx.test_basic_url_generation.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_appctx.test_clean_pop.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_appctx.test_context_refcounts.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_appctx.test_custom_app_ctx_globals_class.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_appctx.test_request_context_means_app_context.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_appctx.test_url_generation_without_context_fails.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_async.test_async_before_after_request.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_async.test_async_error_handler.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthErrorHandling.test_invalid_json_request.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthErrorHandling.test_method_not_allowed.executor&quot;: &quot;Debug&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthErrorHandling.test_missing_content_type.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthLogin.test_login_inactive_user.executor&quot;: &quot;Debug&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthLogin.test_login_invalid_credentials.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthLogin.test_login_nonexistent_user.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthLogin.test_login_success.executor&quot;: &quot;Debug&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthPasswordReset.executor&quot;: &quot;Debug&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthPasswordReset.test_forgot_password_nonexistent_user.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthPasswordReset.test_forgot_password_success.executor&quot;: &quot;Debug&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthPasswordReset.test_reset_password_success.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthProtectedEndpoints.test_protected_endpoint_with_auth.executor&quot;: &quot;Debug&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthSignup.test_signup_duplicate_email.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthSignup.test_signup_success.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthVerification.test_verify_2fa_invalid_code.executor&quot;: &quot;Debug&quot;,
+    &quot;Python tests.pytest for test_auth_api.TestAuthVerification.test_verify_2fa_success.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest in conftest.py.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.tests.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/haseeb/PycharmProjects/quantum_edge_backend/backend&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/backend" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/backend/backend/utilities" />
+      <recent name="$PROJECT_DIR$/backend" />
+      <recent name="C:\Users\muham\PycharmProjects\Quantum-Edge\backend\user" />
+      <recent name="C:\Users\muham\PycharmProjects\Quantum-Edge\backend\docs" />
+      <recent name="C:\Users\muham\PycharmProjects\Quantum-Edge\backend" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="Flask (flask run)" type="Python.FlaskServer" nameIsGenerated="true">
+      <module name="quantum_edge_backend" />
+      <option name="target" value="flask run" />
+      <option name="ENV_FILES" value="$PROJECT_DIR$/backend/.env" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.12 virtualenv at ~/PycharmProjects/quantum_edge_backend/backend/.venv" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/backend" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="launchJavascriptDebuger" value="false" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-e03c56caf84a-JavaScript-PY-252.23892.515" />
+        <option value="bundled-python-sdk-7e47963ff851-f0eec537fc84-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.23892.515" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="78c59321-4cc3-4e52-bc87-09601d2f79ab" name="Changes" comment="" />
+      <created>1750797526736</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1750797526736</updated>
+      <workItem from="1750797527841" duration="1933000" />
+      <workItem from="1751049774097" duration="1003000" />
+      <workItem from="1751447847126" duration="3518000" />
+      <workItem from="1751549289790" duration="81000" />
+      <workItem from="1751623939051" duration="7397000" />
+      <workItem from="1752337153788" duration="183000" />
+      <workItem from="1752337362682" duration="350000" />
+      <workItem from="1753122897804" duration="1565000" />
+      <workItem from="1753466904006" duration="96000" />
+      <workItem from="1753730655429" duration="11591000" />
+      <workItem from="1753815050087" duration="3848000" />
+      <workItem from="1754218420139" duration="2174000" />
+      <workItem from="1754685791183" duration="39000" />
+      <workItem from="1754694935928" duration="10353000" />
+      <workItem from="1754820194164" duration="106000" />
+      <workItem from="1754849066443" duration="81000" />
+      <workItem from="1755199184870" duration="76000" />
+      <workItem from="1755290549732" duration="6181000" />
+      <workItem from="1755367439411" duration="100000" />
+      <workItem from="1755367729635" duration="65000" />
+    </task>
+    <task id="LOCAL-00001" summary="update gitignore">
+      <option name="closed" value="true" />
+      <created>1750797783736</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1750797783736</updated>
+    </task>
+    <task id="LOCAL-00002" summary="update folder structure">
+      <option name="closed" value="true" />
+      <created>1751451032112</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1751451032112</updated>
+    </task>
+    <task id="LOCAL-00003" summary="added signup controller - in progress">
+      <option name="closed" value="true" />
+      <created>1751547339527</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1751547339527</updated>
+    </task>
+    <task id="LOCAL-00004" summary="fix signup api issue">
+      <option name="closed" value="true" />
+      <created>1751549326965</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1751549326965</updated>
+    </task>
+    <task id="LOCAL-00005" summary="modularized project structure">
+      <option name="closed" value="true" />
+      <created>1754696375359</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1754696375359</updated>
+    </task>
+    <task id="LOCAL-00006" summary="fix migrations path">
+      <option name="closed" value="true" />
+      <created>1754696647859</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1754696647859</updated>
+    </task>
+    <task id="LOCAL-00007" summary="update environment variables">
+      <option name="closed" value="true" />
+      <created>1754699636291</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1754699636291</updated>
+    </task>
+    <task id="LOCAL-00008" summary="update gunicorn configuraiton">
+      <option name="closed" value="true" />
+      <created>1754701761130</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1754701761130</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <ignored-roots>
+      <path value="$PROJECT_DIR$/backend" />
+    </ignored-roots>
+    <MESSAGE value="update gitignore" />
+    <MESSAGE value="update folder structure" />
+    <MESSAGE value="added signup controller - in progress" />
+    <MESSAGE value="fix signup api issue" />
+    <MESSAGE value="fix migration issues." />
+    <MESSAGE value="modularized project structure" />
+    <MESSAGE value="fix migrations path" />
+    <MESSAGE value="update environment variables" />
+    <MESSAGE value="update gunicorn configuraiton" />
+    <option name="LAST_COMMIT_MESSAGE" value="update gunicorn configuraiton" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/backend/user/utilities/token.py</url>
+          <line>2</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/backend/tests/conftest.py</url>
+          <line>235</line>
+          <option name="timeStamp" value="22" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/backend/backend/user/models/user.py</url>
+          <line>76</line>
+          <option name="timeStamp" value="42" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/backend/backend/payments/controllers/payments_controller.py</url>
+          <line>21</line>
+          <option name="timeStamp" value="44" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_context_refcounts.coverage" NAME="pytest for test_appctx.test_context_refcounts Coverage Results" MODIFIED="1753735122667" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthSignup_test_signup_success.coverage" NAME="pytest for test_auth_api.TestAuthSignup.test_signup_success Coverage Results" MODIFIED="1753741326994" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_in_conftest_py.coverage" NAME="pytest in conftest.py Coverage Results" MODIFIED="1753731297936" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthProtectedEndpoints_test_protected_endpoint_with_auth.coverage" NAME="pytest for test_auth_api.TestAuthProtectedEndpoints.test_protected_endpoint_with_auth Coverage Results" MODIFIED="1754221272978" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$Flask__flask_run_.coverage" NAME="Flask (flask run) Coverage Results" MODIFIED="1755295875149" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_app_ctx_globals_methods.coverage" NAME="pytest for test_appctx.test_app_ctx_globals_methods Coverage Results" MODIFIED="1753735140963" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_async_test_async_error_handler.coverage" NAME="pytest for test_async.test_async_error_handler Coverage Results" MODIFIED="1753735265270" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthPasswordReset_test_forgot_password_success.coverage" NAME="pytest for test_auth_api.TestAuthPasswordReset.test_forgot_password_success Coverage Results" MODIFIED="1754219436914" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthVerification_test_verify_2fa_invalid_code.coverage" NAME="pytest for test_auth_api.TestAuthVerification.test_verify_2fa_invalid_code Coverage Results" MODIFIED="1754218988787" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthLogin_test_login_invalid_credentials.coverage" NAME="pytest for test_auth_api.TestAuthLogin.test_login_invalid_credentials Coverage Results" MODIFIED="1753818110055" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_custom_app_ctx_globals_class.coverage" NAME="pytest for test_appctx.test_custom_app_ctx_globals_class Coverage Results" MODIFIED="1753735130565" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthLogin_test_login_nonexistent_user.coverage" NAME="pytest for test_auth_api.TestAuthLogin.test_login_nonexistent_user Coverage Results" MODIFIED="1753818148624" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_app_tearing_down_with_handled_exception_by_app_handler.coverage" NAME="pytest for test_appctx.test_app_tearing_down_with_handled_exception_by_app_handler Coverage Results" MODIFIED="1753735146528" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthVerification_test_verify_2fa_success.coverage" NAME="pytest for test_auth_api.TestAuthVerification.test_verify_2fa_success Coverage Results" MODIFIED="1753818462310" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthErrorHandling_test_method_not_allowed.coverage" NAME="pytest for test_auth_api.TestAuthErrorHandling.test_method_not_allowed Coverage Results" MODIFIED="1754221946275" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthErrorHandling_test_missing_content_type.coverage" NAME="pytest for test_auth_api.TestAuthErrorHandling.test_missing_content_type Coverage Results" MODIFIED="1754221856837" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_app_tearing_down_with_unhandled_exception.coverage" NAME="pytest for test_appctx.test_app_tearing_down_with_unhandled_exception Coverage Results" MODIFIED="1753733016904" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_basic_url_generation.coverage" NAME="pytest for test_appctx.test_basic_url_generation Coverage Results" MODIFIED="1753732153091" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_app_context_provides_current_app.coverage" NAME="pytest for test_appctx.test_app_context_provides_current_app Coverage Results" MODIFIED="1753735231315" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthLogin_test_login_success.coverage" NAME="pytest for test_auth_api.TestAuthLogin.test_login_success Coverage Results" MODIFIED="1753818002528" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_clean_pop.coverage" NAME="pytest for test_appctx.test_clean_pop Coverage Results" MODIFIED="1753735075982" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_app_tearing_down_with_previous_exception.coverage" NAME="pytest for test_appctx.test_app_tearing_down_with_previous_exception Coverage Results" MODIFIED="1753735156235" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_async_test_async_before_after_request.coverage" NAME="pytest for test_async.test_async_before_after_request Coverage Results" MODIFIED="1753735270068" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_app_tearing_down_with_handled_exception_by_except_block.coverage" NAME="pytest for test_appctx.test_app_tearing_down_with_handled_exception_by_except_block Coverage Results" MODIFIED="1753735151028" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_request_context_means_app_context.coverage" NAME="pytest for test_appctx.test_request_context_means_app_context Coverage Results" MODIFIED="1753732488403" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthErrorHandling_test_invalid_json_request.coverage" NAME="pytest for test_auth_api.TestAuthErrorHandling.test_invalid_json_request Coverage Results" MODIFIED="1754221414712" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthPasswordReset_test_forgot_password_nonexistent_user.coverage" NAME="pytest for test_auth_api.TestAuthPasswordReset.test_forgot_password_nonexistent_user Coverage Results" MODIFIED="1754222171165" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthPasswordReset.coverage" NAME="pytest for test_auth_api.TestAuthPasswordReset Coverage Results" MODIFIED="1754219129140" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$tests.coverage" NAME="tests Coverage Results" MODIFIED="1753732290327" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_url_generation_without_context_fails.coverage" NAME="pytest for test_appctx.test_url_generation_without_context_fails Coverage Results" MODIFIED="1753732355507" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthSignup_test_signup_duplicate_email.coverage" NAME="pytest for test_auth_api.TestAuthSignup.test_signup_duplicate_email Coverage Results" MODIFIED="1753815653137" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_appctx_test_app_tearing_down.coverage" NAME="pytest for test_appctx.test_app_tearing_down Coverage Results" MODIFIED="1753735160616" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthPasswordReset_test_reset_password_success.coverage" NAME="pytest for test_auth_api.TestAuthPasswordReset.test_reset_password_success Coverage Results" MODIFIED="1754159263366" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+    <SUITE FILE_PATH="coverage/quantum_edge_backend$pytest_for_test_auth_api_TestAuthLogin_test_login_inactive_user.coverage" NAME="pytest for test_auth_api.TestAuthLogin.test_login_inactive_user Coverage Results" MODIFIED="1753818206441" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/tests" />
+  </component>
+</project>
