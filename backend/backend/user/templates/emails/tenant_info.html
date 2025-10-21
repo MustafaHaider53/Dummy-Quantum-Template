@@ -1,0 +1,16 @@
+<!-- templates/emails/tenant_info.html -->
+{% extends "emails/base_email.html" %}
+
+{% block title %}Your Tenant Information{% endblock %}
+
+{% block content %}
+    <h1>Tenant Access Granted</h1>
+
+    <p >Hello,</p>
+
+    <p >You have been added to a new tenant with the following details:</p>
+    <p >As {{ role }}, you can now access tenant-specific features and resources.</p>
+    <p ><strong>Note:</strong> Your access permissions are determined by your tenant administrator.</p>
+
+
+{% endblock %}
