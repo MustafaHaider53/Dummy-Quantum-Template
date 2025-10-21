@@ -1,0 +1,14 @@
+.python-version
+.venv
+node_modules
+dev.db
+*.__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.pyw
+*.pyz
+*.pywz
+*.pyzw
+.idea/
+.env
