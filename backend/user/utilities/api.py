@@ -1,0 +1,24 @@
+from .exceptions import CustomException
+from flask_restx import Api
+from pydantic import ValidationError
+from flask import make_response as _
+import json
+
+
+def json_response(data, status_code):
+    # Function to set the content type to application/json for api response
+    if not isinstance(data, str):
+        data = json.dumps(data)
+    response = _(data, status_code)
+    response.headers["Content-Type"] = "application/json"
+    return response
+
+
+class CustomAPI(Api):
+    def handle_error(self, e):
+        # Exception handling for Pydantic ValidationError
+        if isinstance(e, ValidationError):
+            return json_response(e.json(), 400)
+        elif isinstance(e, CustomException):
+            return json_response(e.message, e.status_code)
+        return super().handle_error(e)
