@@ -1,0 +1,245 @@
+<!-- templates/emails/base_email.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Quantum Edge{% endblock %}</title>
+
+    <style>
+        :root {
+            /* Elegant golden color palette */
+            --ink: #4A3F35;
+            --ink-soft: #8A7967;
+            --brand: #B8860B;
+            --panel: #FCF8F3;
+            --panel-stroke: #F0E6D8;
+            --warn: #D0021B;
+            --cta: #A07A2E;
+            --cta-hover: #8C6A28;
+            --paper: #ffffff;
+            --base-font: Arial, Helvetica, sans-serif;
+        }
+
+        /* Reset-ish */
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--base-font);
+            color: var(--ink);
+            background: var(--paper);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header brand */
+        .site-header {
+            background: linear-gradient(180deg, #FAF6F2 0%, #FFFFFF 100%);
+            padding: 26px 0 18px;
+            text-align: center;
+            border-bottom: 1px solid var(--panel-stroke);
+        }
+
+        /* GMAIL-SAFE FIX: Styling for the table cell that creates the circle */
+        .brand-mark-cell {
+            width: 48px; /* Increased from 32px */
+            height: 48px; /* Increased from 32px */
+            border: 2px solid var(--brand);
+            border-radius: 50%;
+            -webkit-border-radius: 50%;
+            -moz-border-radius: 50%;
+            color: var(--brand);
+            font-size: 30px; /* Increased from 20px */
+            font-weight: bold;
+            text-align: center;
+            vertical-align: middle;
+            font-family: 'Times New Roman', Times, serif; /* Using a font where 'Q' has a distinct tail */
+        }
+
+
+        /* Layout */
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 42px 20px 64px;
+        }
+
+        h1,p,ul{
+            text-align: center;
+        }
+
+        li{
+            list-style: none;
+        }
+
+        h1 {
+            font-family: var(--base-font);
+            font-weight: 700;
+            font-size: 36px;
+            line-height: 100%;
+        }
+
+        .lead,
+        .help-text {
+            font-family: var(--base-font);
+            font-weight: 400;
+            font-size: 20px;
+            line-height: 130%;
+            text-align: center;
+        }
+        p,li{
+            font-family: var(--base-font);
+            font-weight: 400;
+            font-size: 20px;
+            line-height: 130%;
+        }
+
+        .left{
+            text-align: left !important;
+        }
+
+        /* Code panel */
+        .code-card {
+            margin: 26px auto 8px;
+            padding: 28px 22px;
+            border-radius: 18px;
+            background: var(--panel);
+            border: 1px solid var(--panel-stroke);
+            max-width: 620px;
+            text-align: center;
+        }
+
+        .code {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 700;
+            font-size: 40px;
+            line-height: 100%;
+            letter-spacing: 5px !important;
+            text-align: center;
+            color: var(--brand);
+        }
+
+        .expiry {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--warn);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .expiry .dot {
+            width: 10px;
+            height: 10px;
+            background: var(--warn);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .fine {
+            font-family: var(--base-font);
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 130%;
+            text-align: center;
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eeeeee;
+            color: var(--ink-soft);
+            font-size: 12px;
+            text-align: center;
+        }
+        .btn{
+            background:var(--cta);
+            border-radius:8px;
+            color:#FFFFFF !important;
+            display:inline-block;
+            font-weight: 700;
+            line-height:44px;
+            text-align:center;
+            text-decoration:none;
+            width:240px;
+            display:block;
+            margin: auto;
+            transition: background-color 0.2s ease-in-out;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn:hover {
+            background-color: var(--cta-hover);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            transform: translateY(-1px);
+        }
+        .btn-subtitle{
+            font-size:14px;
+            color:#666;
+            margin-top:8px;
+            word-break:break-all;
+            display:block;
+            margin: auto;
+            padding-top: 10px;
+        }
+        /* Responsive niceties */
+        @media (max-width: 420px) {
+            .code {
+                font-size: 36px;
+                letter-spacing: 0.14em;
+            }
+
+            .code-card {
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top brand bar -->
+    <header class="site-header" role="banner">
+        <table border="0" cellpadding="0" cellspacing="0" align="center" style="border-spacing: 0; margin: 0 auto;">
+            <!-- Row 1: The Logo 'Q' -->
+            <tr>
+                <td align="center" style="padding-bottom: 8px;">
+                    <!-- GMAIL-SAFE FIX: A single-cell table to create the circle reliably -->
+                    <table border="0" cellpadding="0" cellspacing="0" style="border-spacing: 0;">
+                        <tr>
+                            <td class="brand-mark-cell">Q</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <!-- Row 2: The 'QUANTUM' Text -->
+            <tr>
+                <td align="center" style="color: var(--ink); letter-spacing: 0.45em; font-weight: 700; font-size: 14px; font-family: var(--base-font);">
+                    <span>QUANTUM</span>
+                </td>
+            </tr>
+        </table>
+    </header>
+    
+    {% block content %}{% endblock %}
+    
+    <p>Best regards,<br>The Quantum Team</p>
+
+    <div class="footer">
+        <p>This is an automated message. Please do not reply directly to this email.</p>
+        <p>&copy; {{ current_year }} Quantum. All rights reserved.</p>
+    </div>
+
+</body>
+
+</html>
+
