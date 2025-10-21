@@ -1,0 +1,62 @@
+import { signup } from "@/services/authService";
+import { signUpSchema, type SignUpData } from "@/validators/auth-validator";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { AxiosError } from "axios";
+import { useForm } from "react-hook-form";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+
+export const useSignUp = () => {
+  const navigate = useNavigate();
+
+  const {
+    register,
+    handleSubmit,
+    formState,
+    setValue,
+
+    reset,
+  } = useForm<SignUpData>({
+    resolver: zodResolver(signUpSchema),
+    mode: "onBlur",
+    defaultValues: {
+      email: "",
+      password: "",
+      confirmPassword: "",
+      phone: "",
+    },
+  });
+
+  const onSubmit = async (data: SignUpData) => {
+    const payload = {
+      email: data.email,
+      password: data.password,
+      phone_number: data.phone,
+      first_name: null,
+      last_name: null,
+    };
+    console.log(payload);
+
+    try {
+      const response = await signup(payload);
+      if (response) {
+        console.log("Valid data:", data);
+        toast.success(response.message);
+        reset();
+        navigate("/login");
+      } else {
+        toast.error("Invalid response from server.");
+      }
+    } catch (error: unknown) {
+      console.error("Login error:", error);
+      if (error instanceof AxiosError) {
+        toast.error(
+          error.response?.data?.message || "Signup Failed Please try again."
+        );
+      } else {
+        toast.error("Something went wrong.");
+      }
+    }
+  };
+  return { register, handleSubmit, formState, setValue, onSubmit };
+};
