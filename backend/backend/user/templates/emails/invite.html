@@ -1,0 +1,17 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}You're invited to join Quantum Edge{% endblock %}
+
+{% block content %}
+    <h1 >Join Quantum Edge</h1>
+    <p>Hello,</p>
+    <p>You have been invited by {{ inviter }} to join Quantum Edge as a {{ role }}.</p>
+    <a href="{{ invite_link }}" class="btn">Accept Invitation</a>
+    <p class="btn-subtitle">
+        Or paste this link into your browser: {{ invite_link}} <br> This link will expire in 24 hours.
+    </p>
+
+
+
+
+{% endblock %}

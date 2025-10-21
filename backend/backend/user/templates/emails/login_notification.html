@@ -1,0 +1,23 @@
+<!-- templates/emails/login_notification.html -->
+{% extends "emails/base_email.html" %}
+
+{% block title %}Login Notification{% endblock %}
+
+{% block content %}
+    <h1 >Login Activity</h1>
+    <p>Hello,</p>
+
+    <p>We noticed a recent login to your Quantum account:</p>
+
+
+    <p> Time : {{ login_time }} </p>
+
+
+    <div class="code-card">
+
+            <div class="expiry"><span class="dot" aria-hidden="true"></span> If this wasn't you, please secure your account immediately.</div>
+
+
+    </div>
+
+{% endblock %}
