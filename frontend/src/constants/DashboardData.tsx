@@ -1,0 +1,81 @@
+import PortfolioValue from "../assets/dashboard/Portfolio Value.svg";
+import netEquity from "../assets/dashboard/Net Equity.svg";
+import cashFlow from "../assets/dashboard/cashflow.svg";
+import { navIcons } from "@/assets/Navlinks/navlinksIcon";
+
+export type DashboardCardItem = {
+  title: string;
+  value: string;
+  percentage: string;
+  icon: string;
+};
+
+export const DashboardCardData = [
+  {
+    title: "Total Portfolio Value",
+    value: "2,450,000",
+    percentage: "+5.2%",
+    icon: PortfolioValue,
+  },
+  {
+    title: "Net Equity",
+    value: "765,250",
+    percentage: "+8.7%",
+    icon: netEquity,
+  },
+  {
+    title: "Monthly Cashflow",
+    value: "3,850",
+    percentage: "+2.1%",
+    icon: cashFlow,
+  },
+  {
+    title: "XP Progress",
+    value: "1,245 XP",
+    percentage: "+5.2%",
+    icon: netEquity,
+  },
+];
+
+export const links = [
+  {
+    icon: navIcons.dashboard2,
+    label: "Dashboard",
+    to: ".",
+  },
+  {
+    icon: navIcons.budgetTool,
+    label: "Budgeting Tool",
+    to: "budgeting-tool",
+  },
+  {
+    icon: navIcons.scenario,
+    label: "Scenario Builder",
+    to: "scenarios-list",
+  },
+  {
+    icon: navIcons.aiAssistant,
+    label: "AI Assistant",
+    to: "ai-assistant",
+  },
+  {
+    icon: navIcons.cma,
+    label: "CMA Tool",
+    to: "cma-tool",
+  },
+  {
+    icon: navIcons.snapshot,
+    label: "Snapshot Generator",
+    to: "snapshot-list",
+  },
+  {
+    icon: navIcons.accadmey,
+    label: "Quantum Academy",
+    to: "academy",
+  },
+  {
+    icon: navIcons.delegateAccess,
+    label: "Delegated Access",
+    to: "delegated-access",
+  },
+];
