@@ -1,0 +1,26 @@
+<!-- templates/emails/tenant_info.html -->
+{% extends "emails/base_email.html" %}
+
+{% block title %}Your Tenant Information{% endblock %}
+
+{% block content %}
+    <h1 class="header">Tenant Access Granted</h1>
+
+    <p>Hello,</p>
+
+    <p>You have been added to a new tenant with the following details:</p>
+
+    <div style="margin: 20px 0; padding: 15px; background-color: #f8f9fa; border-radius: 4px;">
+        <p><strong>Tenant ID:</strong> {{ tenant_id }}</p>
+        <p><strong>Your Role:</strong> <span style="text-transform: capitalize;">{{ role }}</span></p>
+    </div>
+
+    <p>As a {{ role }}, you can now access tenant-specific features and resources.</p>
+
+
+    <div class="alert">
+        <strong>Note:</strong> Your access permissions are determined by your tenant administrator.
+    </div>
+
+    <p>Best regards,<br>The Quantum Team</p>
+{% endblock %}
