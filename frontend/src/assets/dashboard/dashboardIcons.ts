@@ -1,0 +1,12 @@
+import Expense from "./Expense";
+import Income from "./Income";
+import Investment from "./Investment";
+import Surplus from "./Surplus";
+import Breifcase from "./Breifcase";
+import Congragulation from "./Congragulation";
+import Complete from "./Complete";
+const dashboardIcons ={
+
+    Expense,Income,Investment,Surplus,Breifcase,Congragulation,Complete
+}
+export default dashboardIcons
