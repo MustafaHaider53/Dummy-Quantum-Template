@@ -1,0 +1,134 @@
+import { END_POINT } from '@/lib/apiURL';
+import apiInvoker from '@/lib/apiInvoker';
+import type { string } from 'zod';
+import type { WeekNumberLabel } from 'react-day-picker';
+
+
+interface signinType{
+    email:string;
+    password:string;
+}
+interface loginResponse {
+  message:string;
+  user_id:string;
+  expires_in:number;
+  
+}
+export const login = (payload:signinType) => {
+  return apiInvoker<loginResponse>(END_POINT.auth.login, "POST", payload)
+}
+
+interface twoFactorAuthenticationPayload{
+  otp:string;
+  user_id:string;
+}
+interface twoFactorAuthenticationResponse{
+  token:string;
+ 
+}
+
+export const twoFactorAuthentication = (payload:twoFactorAuthenticationPayload) => {
+  return apiInvoker<twoFactorAuthenticationResponse>(END_POINT.auth.twoFA,"POST",payload)
+}
+
+
+
+interface signupPayload {
+  email: string;
+  password: string;  
+  phone_number: string;
+  first_name: null;
+  last_name: null;
+}
+interface signupResponse {
+  details:string;
+    user_id: string;
+    tenant_i: string;
+    group:string;
+    phone_numbe: string;
+    first_name: string;
+    last_name: string;
+    email: string 
+}
+export const signup = (payload:signupPayload) => {
+  return apiInvoker<signupResponse>(END_POINT.auth.signup,"POST",payload)
+}
+
+
+interface forgotPasswordType {
+  email:string;
+}
+export const forgotPassword = (payload:forgotPasswordType) => {
+  return apiInvoker<{detail:string}>(END_POINT.auth.forgotPassword,"POST",payload)
+}
+
+
+interface otpVerificationPayload {
+  otp:string;
+}
+
+export const otpVerification= (payload:otpVerificationPayload) =>{
+return apiInvoker<{detail:string}>(END_POINT.auth.otpVerification,"POST",payload)
+}
+
+
+interface resetPasswordPayload{
+  verification_code:string;
+  password:string
+}
+export const resetpassword= (payload:resetPasswordPayload) => {
+  return apiInvoker<{message:string}>(END_POINT.auth.resetPassword,"POST",payload)
+}
+
+
+
+
+interface inviteUserPayload{
+    email:string;
+    tenant_id:string;
+    role:string;
+
+}
+interface inviteUserResponse{
+    message:string;
+
+}
+export const inviteUser =(payload:inviteUserPayload) => {
+  return apiInvoker<inviteUserResponse>(END_POINT.auth.inviteUser,"POST",payload)
+}
+export interface groupedRoles{
+  message?:string;
+  id:string;
+  tenant:{
+    id:string;
+    user:{
+      id:string;
+      email:string;
+      first_name:string;
+      last_name:string;
+    }
+  }
+  group:string;
+}
+interface getInviteRolesResponse{
+  items:groupedRoles[];
+  total:number;
+  page:number;
+  pages:number;
+  per_page:number
+}
+
+export const getInviteRoles = ({ currentPage, per_page }: { currentPage: number; per_page: number }) => {
+  const url = `${END_POINT.auth.get_account_roles}?page=${currentPage}&per_page=${per_page}`;
+  return apiInvoker<getInviteRolesResponse>(url, "GET");
+}
+export interface switchAccountPayload{
+  group_id:string;
+}
+interface switchAccountResponse{
+  message?:string;
+  token:string;
+}
+export const switchAccount=(payload:switchAccountPayload)=>{
+  return apiInvoker<switchAccountResponse>(END_POINT.auth.switch_account,"POST",payload)
+}
