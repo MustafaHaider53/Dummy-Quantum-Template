@@ -1,0 +1,89 @@
+#TODO: fix nginx forwarding
+x-build-args: &build_args
+  INSTALL_PYTHON_VERSION: "3.12"
+
+x-default-volumes: &default_volumes
+  volumes:
+    - ./:/backend
+    - ../instance/app.db:/tmp/app.db
+
+x-common-environment: &common_environment
+  environment:
+    FLASK_ENV: production
+    FLASK_DEBUG: 0
+    LOG_LEVEL: info
+    GUNICORN_WORKERS: ${GUNICORN_WORKERS}
+
+services:
+
+  flask-prod:
+    build:
+      context: .
+      target: production
+      args:
+        <<: *build_args
+    image: "backend"
+    #container_Name: backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+      - redis
+    env_file:
+      - .env
+    <<: [ *common_environment, *default_volumes ]
+
+  db:
+    image: postgres:13
+    #container_Name: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    ports:
+      - "5432:5432"
+    env_file:
+      - .env
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+  redis:
+    image: redis:latest # Use the latest official Redis image
+    #container_Name: quantum-edge-redis # Assign a custom name to the Redis container
+    restart: always # Ensure Redis restarts automatically if it stops or fails
+    ports:
+      - "6379:6379" # Map port 6379 on the host to port 6379 in the container
+    volumes:
+      - redis_data:/data # Mount a named volume for data persistence
+
+  nginx:
+    build: ./devops/nginx
+    #container_Name: nginx
+    env_file:
+      - .env
+    ports:
+      - 80:80
+      - 443:443
+    depends_on:
+      - flask-prod
+    volumes:
+      - ./certs:/etc/letsencrypt/live/
+      - ./nginx/logs:/var/log/nginx/
+
+  celery_worker:
+    build:
+      context: .
+      target: celery
+      args:
+        <<: *build_args
+    command: celery -A autoapp.celery_app worker --loglevel=info
+    env_file:
+      - .env
+    <<: [ *common_environment, *default_volumes ]
+    depends_on:
+      - redis
+      - db
+
+
+volumes:
+  postgres_data:
+  redis_data:
